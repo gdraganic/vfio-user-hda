@@ -1370,7 +1370,7 @@ mod tests {
     #[test]
     fn capture_stream_writes_loopback_audio_into_guest_memory() {
         let mut ram = vec![0u8; 0x8000];
-        for b in ram[0x1000..0x1000 + 1920].chunks_exact_mut(4) {
+        for b in ram[0x1000..0x1000 + 1920].as_chunks_mut::<4>().0 {
             b[0..2].copy_from_slice(&3000i16.to_le_bytes());
             b[2..4].copy_from_slice(&(-3000i16).to_le_bytes());
         }

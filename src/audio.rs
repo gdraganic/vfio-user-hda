@@ -328,10 +328,10 @@ pub fn apply_gain_s16(buf: &mut [u8], channels: usize, gain: (f32, f32)) {
     if gain == (1.0, 1.0) {
         return;
     }
-    for (i, s) in buf.chunks_exact_mut(2).enumerate() {
+    for (i, s) in buf.as_chunks_mut::<2>().0.iter_mut().enumerate() {
         let g = if i % channels == 0 { gain.0 } else { gain.1 };
-        let v = f32::from(i16::from_le_bytes([s[0], s[1]])) * g;
-        s.copy_from_slice(&(v.round().clamp(-32768.0, 32767.0) as i16).to_le_bytes());
+        let v = f32::from(i16::from_le_bytes(*s)) * g;
+        *s = (v.round().clamp(-32768.0, 32767.0) as i16).to_le_bytes();
     }
 }
 
