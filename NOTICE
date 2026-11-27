@@ -1,0 +1,8 @@
+vfio-user-hda
+Copyright 2026 Goran Draganić
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The emulated device follows the register-level behaviour of QEMU's intel-hda and
+hda-codec device models and the Intel High Definition Audio Specification. It is an
+independent Rust implementation and contains no QEMU source code.
